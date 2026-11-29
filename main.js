@@ -348,8 +348,12 @@ function resetForm() {
   }
 
   function showOverlay(view) {
-    banner.hidden = view !== 'banner';
-    settings.hidden = view !== 'settings';
+    const showBanner = view === 'banner';
+    const showSettings = view === 'settings';
+    banner.hidden = !showBanner;
+    settings.hidden = !showSettings;
+    banner.classList.toggle('is-active', showBanner);
+    settings.classList.toggle('is-active', showSettings);
     overlay.hidden = false;
     document.body.classList.add('cookie-modal-open');
     if (fab) fab.hidden = true;
@@ -369,6 +373,8 @@ function resetForm() {
 
   function hideOverlay() {
     overlay.hidden = true;
+    banner.classList.remove('is-active');
+    settings.classList.remove('is-active');
     document.body.classList.remove('cookie-modal-open');
     if (fab) fab.hidden = false;
   }
