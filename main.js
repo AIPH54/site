@@ -303,3 +303,143 @@ function resetForm() {
   document.getElementById('formContent').style.display = 'block';
   document.getElementById('formSuccess').style.display = 'none';
 }
+
+// ── CONSENTEMENT COOKIES AIPH ────────────────────────────
+(function initCookieConsent() {
+  const STORAGE_KEY = 'aiph-cookie-consent-v1';
+  const CONSENT_DURATION_MS = 183 * 24 * 60 * 60 * 1000;
+  const overlay = document.getElementById('cookieOverlay');
+  const banner = document.getElementById('cookieBanner');
+  const settings = document.getElementById('cookieSettings');
+  const analyticsInput = document.getElementById('cookieAnalytics');
+  const externalInput = document.getElementById('cookieExternal');
+  const fab = document.getElementById('cookieFab');
+  if (!overlay || !banner || !settings) return;
+
+  let currentConsent = readConsent();
+
+  function readConsent() {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!stored || stored.version !== 1 || !stored.expiresAt || stored.expiresAt <= Date.now()) return null;
+      return {
+        version: 1,
+        savedAt: stored.savedAt,
+        expiresAt: stored.expiresAt,
+        categories: {
+          essential: true,
+          analytics: stored.categories && stored.categories.analytics === true,
+          external: stored.categories && stored.categories.external === true
+        }
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function publishConsent() {
+    window.aiphCookiePreferences = currentConsent;
+  }
+
+  function showOverlay(view) {
+    banner.hidden = view !== 'banner';
+    settings.hidden = view !== 'settings';
+    overlay.hidden = false;
+    document.body.classList.add('cookie-modal-open');
+    if (fab) fab.hidden = true;
+    if (view === 'settings') {
+      analyticsInput.checked = !!(currentConsent && currentConsent.categories.analytics);
+      externalInput.checked = !!(currentConsent && currentConsent.categories.external);
+    }
+    const heading = view === 'settings' ? document.getElementById('cookieSettingsTitle') : document.getElementById('cookieBannerTitle');
+    if (heading) heading.setAttribute('tabindex', '-1'), heading.focus();
+  }
+
+  function hideOverlay() {
+    overlay.hidden = true;
+    document.body.classList.remove('cookie-modal-open');
+    if (fab) fab.hidden = false;
+  }
+
+  function loadClarity() {
+    if (window.aiphClarityLoaded) {
+      if (typeof window.clarity === 'function') {
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      }
+      return;
+    }
+    window.aiphClarityLoaded = true;
+    window.clarity = window.clarity || function() {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.clarity.ms/tag/zkvh2whr0j';
+    script.dataset.aiphConsent = 'analytics';
+    document.head.appendChild(script);
+  }
+
+  function updateClarity(allowed) {
+    if (allowed) {
+      loadClarity();
+      return;
+    }
+    if (window.aiphClarityLoaded && typeof window.clarity === 'function') {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      window.clarity('consent', false);
+    }
+  }
+
+  function saveConsent(categories) {
+    const now = Date.now();
+    currentConsent = {
+      version: 1,
+      savedAt: now,
+      expiresAt: now + CONSENT_DURATION_MS,
+      categories: {
+        essential: true,
+        analytics: categories.analytics === true,
+        external: categories.external === true
+      }
+    };
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(currentConsent));
+    } catch (error) {
+      // Le choix reste appliqué pour la page en cours si le stockage local est bloqué.
+    }
+    publishConsent();
+    updateClarity(currentConsent.categories.analytics);
+    hideOverlay();
+  }
+
+  document.getElementById('cookieAccept')?.addEventListener('click', () => {
+    saveConsent({ analytics: true, external: true });
+  });
+  document.getElementById('cookieDecline')?.addEventListener('click', () => {
+    saveConsent({ analytics: false, external: false });
+  });
+  document.getElementById('cookieManage')?.addEventListener('click', () => showOverlay('settings'));
+  document.getElementById('cookieFab')?.addEventListener('click', () => showOverlay('settings'));
+  document.getElementById('cookieAcceptAllSettings')?.addEventListener('click', () => {
+    saveConsent({ analytics: true, external: true });
+  });
+  document.getElementById('cookieRejectAllSettings')?.addEventListener('click', () => {
+    saveConsent({ analytics: false, external: false });
+  });
+  document.getElementById('cookieSaveSettings')?.addEventListener('click', () => {
+    saveConsent({
+      analytics: !!analyticsInput.checked,
+      external: !!externalInput.checked
+    });
+  });
+  document.getElementById('cookieBackToBanner')?.addEventListener('click', () => showOverlay('banner'));
+
+  publishConsent();
+  if (currentConsent) {
+    updateClarity(currentConsent.categories.analytics);
+    hideOverlay();
+  } else {
+    showOverlay('banner');
+  }
+})();
