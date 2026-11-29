@@ -411,7 +411,6 @@ function resetForm() {
     clearFirstPartyClarityCookies();
     if (window.aiphClarityLoaded && typeof window.clarity === 'function') {
       window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-      window.clarity('consent', false);
     }
   }
 
