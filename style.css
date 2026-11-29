@@ -1477,12 +1477,12 @@ footer { background: var(--ink); color: var(--cream); padding: 4rem 0 2rem; }
   border: 1px solid rgba(255,255,255,0.58); border-radius: 18px;
   box-shadow: 0 20px 60px rgba(0,0,0,0.24); color: var(--ink);
 }
-/* L'affichage des deux vues est piloté par une classe explicite.
-   Cela évite qu'un attribut hidden ou une règle globale masque tout le contenu. */
-.cookie-card > #cookieBanner,
-.cookie-card > #cookieSettings { display: none !important; visibility: visible !important; }
-.cookie-card > #cookieBanner.is-active,
-.cookie-card > #cookieSettings.is-active {
+/* Le contenu suit l'attribut HTML hidden :
+   compatible avec les versions précédentes du JavaScript mises en cache. */
+.cookie-card > #cookieBanner[hidden],
+.cookie-card > #cookieSettings[hidden] { display: none !important; }
+.cookie-card > #cookieBanner:not([hidden]),
+.cookie-card > #cookieSettings:not([hidden]) {
   display: block !important; visibility: visible !important; opacity: 1 !important;
   height: auto !important; min-height: 0 !important; overflow: visible !important;
 }
