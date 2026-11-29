@@ -12,7 +12,7 @@
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261129-2">
+<link rel="stylesheet" href="style.css?v=20261129-compact">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -252,71 +252,55 @@
 
 
 <!-- Gestion du consentement -->
+
+<!-- Bandeau cookies fixe en bas de l'écran -->
 <div class="cookie-overlay" id="cookieOverlay" hidden>
-  <section class="cookie-card" role="dialog" aria-modal="true" aria-labelledby="cookieBannerTitle">
+  <section class="cookie-card" role="dialog" aria-modal="false" aria-labelledby="cookieBannerTitle">
     <div id="cookieBanner">
-      <div class="cookie-topline">
-        <div>
-          <div class="cookie-eyebrow">Confidentialité · AIPH</div>
-          <h2 id="cookieBannerTitle">Vos choix en matière de cookies</h2>
-        </div>
-        <button type="button" class="cookie-decline" id="cookieDecline">Continuer sans accepter</button>
-      </div>
-      <p>Nous utilisons des cookies et technologies similaires nécessaires au fonctionnement du site. Avec votre accord, nous pouvons aussi utiliser Microsoft Clarity pour comprendre la fréquentation et améliorer le site, ainsi qu’autoriser l’intégration de contenus externes comme la vidéo Canva.</p>
-      <p>Vous pouvez accepter tous les cookies facultatifs, continuer sans les accepter ou choisir vos préférences. Votre choix peut être modifié à tout moment avec le bouton « Gérer mes cookies » affiché en bas de page.</p>
+      <div class="cookie-eyebrow">Confidentialité · AIPH</div>
+      <h2 id="cookieBannerTitle">Vos choix de cookies</h2>
+      <p>Les cookies nécessaires assurent le fonctionnement du site. Avec votre accord, Microsoft Clarity mesure l’audience et Canva peut afficher sa vidéo. Vous pouvez refuser ou personnaliser votre choix.</p>
       <div class="cookie-actions">
-        <button type="button" class="cookie-button cookie-button-primary" id="cookieAccept">Accepter tout</button>
-        <button type="button" class="cookie-button cookie-button-secondary" id="cookieManage">Gérer mes cookies</button>
+        <button type="button" class="cookie-button cookie-button-secondary" id="cookieDecline">Continuer sans accepter</button>
+        <button type="button" class="cookie-button cookie-button-primary" id="cookieAccept">Accepter</button>
+        <button type="button" class="cookie-button cookie-button-secondary" id="cookieManage">Personnaliser</button>
       </div>
       <div class="cookie-policy-links">
         <a href="politique-cookies.html">Politique des cookies</a>
-        <a href="politique-confidentialite.html">Politique de confidentialité</a>
+        <a href="politique-confidentialite.html">Confidentialité</a>
         <a href="mentions-legales.html">Mentions légales</a>
       </div>
     </div>
 
     <div id="cookieSettings" hidden>
-      <div class="cookie-eyebrow">Vos préférences</div>
+      <div class="cookie-eyebrow">Préférences de confidentialité</div>
       <h2 id="cookieSettingsTitle">Gérer mes cookies</h2>
-      <p>Les cookies nécessaires sont toujours actifs. Les autres catégories restent désactivées tant que vous ne les avez pas autorisées. Vous pouvez modifier votre choix à tout moment.</p>
       <div class="cookie-preference-list">
         <label class="cookie-preference">
-          <span>
-            <strong>Cookies et stockage nécessaires</strong>
-            <small>Mémorisation de vos préférences de confidentialité et fonctionnement de base du site. Toujours actifs.</small>
-          </span>
-          <input type="checkbox" checked disabled aria-label="Stockage nécessaire, toujours actif">
+          <span><strong>Cookies nécessaires</strong><small>Toujours actifs pour mémoriser votre choix et faire fonctionner le site.</small></span>
+          <input type="checkbox" checked disabled aria-label="Cookies nécessaires, toujours actifs">
         </label>
         <label class="cookie-preference">
-          <span>
-            <strong>Mesure d’audience — Microsoft Clarity</strong>
-            <small>Statistiques et compréhension de la navigation afin d’améliorer le site. Activés uniquement avec votre accord.</small>
-          </span>
+          <span><strong>Mesure d’audience — Microsoft Clarity</strong><small>Statistiques de fréquentation, activées uniquement avec votre accord.</small></span>
           <input type="checkbox" id="cookieAnalytics">
         </label>
         <label class="cookie-preference">
-          <span>
-            <strong>Contenus externes intégrés — Canva</strong>
-            <small>Autorise l’intégration de la vidéo de présentation. Sans cet accord, le lien ouvre Canva dans un nouvel onglet.</small>
-          </span>
+          <span><strong>Contenus externes — Canva</strong><small>Autorise l’intégration de la vidéo de présentation sur le site.</small></span>
           <input type="checkbox" id="cookieExternal">
         </label>
       </div>
       <div class="cookie-actions">
         <button type="button" class="cookie-button cookie-button-secondary" id="cookieRejectAllSettings">Tout refuser</button>
-        <button type="button" class="cookie-button cookie-button-primary" id="cookieSaveSettings">Enregistrer mes choix</button>
+        <button type="button" class="cookie-button cookie-button-primary" id="cookieSaveSettings">Enregistrer</button>
         <button type="button" class="cookie-button cookie-button-secondary" id="cookieAcceptAllSettings">Tout accepter</button>
         <button type="button" class="cookie-button cookie-button-secondary" id="cookieBackToBanner">Retour</button>
       </div>
-      <div class="cookie-policy-links">
-        <a href="politique-cookies.html">Politique des cookies</a>
-        <a href="politique-confidentialite.html">Politique de confidentialité</a>
-      </div>
+      <div class="cookie-policy-links"><a href="politique-cookies.html">Politique des cookies</a><a href="politique-confidentialite.html">Confidentialité</a></div>
     </div>
   </section>
 </div>
-<button type="button" class="cookie-fab" id="cookieFab" aria-label="Gérer les préférences de cookies" hidden>◉ Gérer mes cookies</button>
+<button type="button" class="cookie-fab" id="cookieFab" aria-label="Gérer les préférences de cookies" hidden>Gérer mes cookies</button>
 
-<script src="main.js?v=20261129-2" defer></script>
+<script src="main.js?v=20261129-compact" defer></script>
 </body>
 </html>
