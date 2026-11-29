@@ -310,10 +310,24 @@ function resetForm() {
   document.getElementById('formSuccess').style.display = 'none';
 }
 
+// ── CONSENTEMENT GOOGLE PAR DÉFAUT ─────────────────────
+// Aucun tag Google n'est téléchargé tant que la mesure d'audience
+// n'a pas été acceptée dans le bandeau.
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+window.gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'denied'
+});
+window.gtag('js', new Date());
+
 // ── CONSENTEMENT COOKIES AIPH : BANDEAU FIXE DISCRET ────
 (function initAiphCookieBar() {
   const STORAGE_KEY = 'aiph-cookie-consent-v1';
   const CONSENT_DURATION_MS = 183 * 24 * 60 * 60 * 1000;
+  const GTM_CONTAINER_ID = 'GTM-TPKRNZ76';
   const bar = document.getElementById('aiph-cookie-bar');
   const banner = document.getElementById('aiph-cookie-banner');
   const settings = document.getElementById('aiph-cookie-settings');
@@ -364,6 +378,36 @@ function resetForm() {
     bar.hidden = true;
   }
 
+  function loadGoogleTagManager() {
+    if (window.aiphGtmLoaded) return;
+    window.aiphGtmLoaded = true;
+
+    // Démarre le conteneur après la mise à jour du consentement.
+    window.dataLayer.push({
+      'gtm.start': new Date().getTime(),
+      event: 'gtm.js'
+    });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_CONTAINER_ID;
+    script.dataset.aiphConsent = 'analytics';
+    document.head.appendChild(script);
+  }
+
+  function updateGoogleConsent(allowed) {
+    // Seule la mesure d'audience peut être accordée ici.
+    // Les autorisations publicitaires restent refusées.
+    window.gtag('consent', 'update', {
+      analytics_storage: allowed ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+
+    if (allowed) loadGoogleTagManager();
+  }
+
   function loadClarity() {
     if (window.aiphClarityLoaded) {
       if (typeof window.clarity === 'function') {
@@ -405,6 +449,11 @@ function resetForm() {
     }
   }
 
+  function updateAnalyticsTools(allowed) {
+    updateGoogleConsent(allowed);
+    updateClarity(allowed);
+  }
+
   function saveConsent(choices) {
     const now = Date.now();
     consent = {
@@ -423,7 +472,7 @@ function resetForm() {
       // Le choix reste appliqué pour la page actuelle si le stockage local est indisponible.
     }
     publish();
-    updateClarity(consent.categories.analytics);
+    updateAnalyticsTools(consent.categories.analytics);
     hideBar();
   }
 
@@ -453,10 +502,11 @@ function resetForm() {
 
   publish();
   if (consent) {
-    updateClarity(consent.categories.analytics);
+    updateAnalyticsTools(consent.categories.analytics);
     hideBar();
   } else {
     clearClarityCookies();
+    updateGoogleConsent(false);
     showBanner();
   }
 })();
