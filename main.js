@@ -355,20 +355,15 @@ function resetForm() {
     banner.classList.toggle('is-active', showBanner);
     settings.classList.toggle('is-active', showSettings);
     overlay.hidden = false;
-    document.body.classList.add('cookie-modal-open');
+    document.body.classList.remove('cookie-modal-open');
     if (fab) fab.hidden = true;
     if (view === 'settings') {
       analyticsInput.checked = !!(currentConsent && currentConsent.categories.analytics);
       externalInput.checked = !!(currentConsent && currentConsent.categories.external);
     }
     const headingId = view === 'settings' ? 'cookieSettingsTitle' : 'cookieBannerTitle';
-    const heading = document.getElementById(headingId);
     const dialog = overlay.querySelector('[role="dialog"]');
     if (dialog) dialog.setAttribute('aria-labelledby', headingId);
-    if (heading) {
-      heading.setAttribute('tabindex', '-1');
-      heading.focus();
-    }
   }
 
   function hideOverlay() {
