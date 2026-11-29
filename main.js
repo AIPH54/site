@@ -310,32 +310,29 @@ function resetForm() {
   document.getElementById('formSuccess').style.display = 'none';
 }
 
-// ── CONSENTEMENT COOKIES AIPH ────────────────────────────
-(function initCookieConsent() {
+// ── CONSENTEMENT COOKIES AIPH : BANDEAU FIXE DISCRET ────
+(function initAiphCookieBar() {
   const STORAGE_KEY = 'aiph-cookie-consent-v1';
   const CONSENT_DURATION_MS = 183 * 24 * 60 * 60 * 1000;
-  const overlay = document.getElementById('cookieOverlay');
-  const banner = document.getElementById('cookieBanner');
-  const settings = document.getElementById('cookieSettings');
-  const analyticsInput = document.getElementById('cookieAnalytics');
-  const externalInput = document.getElementById('cookieExternal');
-  const fab = document.getElementById('cookieFab');
-  if (!overlay || !banner || !settings) return;
-
-  let currentConsent = readConsent();
+  const bar = document.getElementById('aiph-cookie-bar');
+  const banner = document.getElementById('aiph-cookie-banner');
+  const settings = document.getElementById('aiph-cookie-settings');
+  const analyticsInput = document.getElementById('aiph-cookie-analytics');
+  const externalInput = document.getElementById('aiph-cookie-external');
+  if (!bar || !banner || !settings || !analyticsInput || !externalInput) return;
 
   function readConsent() {
     try {
-      const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null');
-      if (!stored || stored.version !== 1 || !stored.expiresAt || stored.expiresAt <= Date.now()) return null;
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!value || value.version !== 1 || !value.expiresAt || value.expiresAt <= Date.now()) return null;
       return {
         version: 1,
-        savedAt: stored.savedAt,
-        expiresAt: stored.expiresAt,
+        savedAt: value.savedAt,
+        expiresAt: value.expiresAt,
         categories: {
           essential: true,
-          analytics: stored.categories && stored.categories.analytics === true,
-          external: stored.categories && stored.categories.external === true
+          analytics: value.categories?.analytics === true,
+          external: value.categories?.external === true
         }
       };
     } catch (error) {
@@ -343,35 +340,28 @@ function resetForm() {
     }
   }
 
-  function publishConsent() {
-    window.aiphCookiePreferences = currentConsent;
+  let consent = readConsent();
+
+  function publish() {
+    window.aiphCookiePreferences = consent;
   }
 
-  function showOverlay(view) {
-    const showBanner = view === 'banner';
-    const showSettings = view === 'settings';
-    banner.hidden = !showBanner;
-    settings.hidden = !showSettings;
-    banner.classList.toggle('is-active', showBanner);
-    settings.classList.toggle('is-active', showSettings);
-    overlay.hidden = false;
-    document.body.classList.remove('cookie-modal-open');
-    if (fab) fab.hidden = true;
-    if (view === 'settings') {
-      analyticsInput.checked = !!(currentConsent && currentConsent.categories.analytics);
-      externalInput.checked = !!(currentConsent && currentConsent.categories.external);
-    }
-    const headingId = view === 'settings' ? 'cookieSettingsTitle' : 'cookieBannerTitle';
-    const dialog = overlay.querySelector('[role="dialog"]');
-    if (dialog) dialog.setAttribute('aria-labelledby', headingId);
+  function showBanner() {
+    banner.hidden = false;
+    settings.hidden = true;
+    bar.hidden = false;
   }
 
-  function hideOverlay() {
-    overlay.hidden = true;
-    banner.classList.remove('is-active');
-    settings.classList.remove('is-active');
-    document.body.classList.remove('cookie-modal-open');
-    if (fab) fab.hidden = false;
+  function showSettings() {
+    analyticsInput.checked = consent?.categories.analytics === true;
+    externalInput.checked = consent?.categories.external === true;
+    banner.hidden = true;
+    settings.hidden = false;
+    bar.hidden = false;
+  }
+
+  function hideBar() {
+    bar.hidden = true;
   }
 
   function loadClarity() {
@@ -393,9 +383,9 @@ function resetForm() {
     document.head.appendChild(script);
   }
 
-  function clearFirstPartyClarityCookies() {
-    const domains = [window.location.hostname, '.' + window.location.hostname];
-    if (window.location.hostname.endsWith('aiph54.fr')) domains.push('aiph54.fr', '.aiph54.fr');
+  function clearClarityCookies() {
+    const domains = [location.hostname, '.' + location.hostname];
+    if (location.hostname.endsWith('aiph54.fr')) domains.push('aiph54.fr', '.aiph54.fr');
     ['_clck', '_clsk'].forEach(name => {
       document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
       domains.forEach(domain => {
@@ -409,63 +399,64 @@ function resetForm() {
       loadClarity();
       return;
     }
-    clearFirstPartyClarityCookies();
+    clearClarityCookies();
     if (window.aiphClarityLoaded && typeof window.clarity === 'function') {
       window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
     }
   }
 
-  function saveConsent(categories) {
+  function saveConsent(choices) {
     const now = Date.now();
-    currentConsent = {
+    consent = {
       version: 1,
       savedAt: now,
       expiresAt: now + CONSENT_DURATION_MS,
       categories: {
         essential: true,
-        analytics: categories.analytics === true,
-        external: categories.external === true
+        analytics: choices.analytics === true,
+        external: choices.external === true
       }
     };
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(currentConsent));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
     } catch (error) {
-      // Le choix reste appliqué pour la page en cours si le stockage local est bloqué.
+      // Le choix reste appliqué pour la page actuelle si le stockage local est indisponible.
     }
-    publishConsent();
-    updateClarity(currentConsent.categories.analytics);
-    hideOverlay();
+    publish();
+    updateClarity(consent.categories.analytics);
+    hideBar();
   }
 
-  document.getElementById('cookieAccept')?.addEventListener('click', () => {
+  document.getElementById('aiph-cookie-accept')?.addEventListener('click', () => {
     saveConsent({ analytics: true, external: true });
   });
-  document.getElementById('cookieDecline')?.addEventListener('click', () => {
+  document.getElementById('aiph-cookie-decline')?.addEventListener('click', () => {
     saveConsent({ analytics: false, external: false });
   });
-  document.getElementById('cookieManage')?.addEventListener('click', () => showOverlay('settings'));
-  document.getElementById('cookieFab')?.addEventListener('click', () => showOverlay('settings'));
-  document.getElementById('footerCookieSettings')?.addEventListener('click', () => showOverlay('settings'));
-  document.getElementById('cookieAcceptAllSettings')?.addEventListener('click', () => {
-    saveConsent({ analytics: true, external: true });
-  });
-  document.getElementById('cookieRejectAllSettings')?.addEventListener('click', () => {
-    saveConsent({ analytics: false, external: false });
-  });
-  document.getElementById('cookieSaveSettings')?.addEventListener('click', () => {
+  document.getElementById('aiph-cookie-personalise')?.addEventListener('click', showSettings);
+  document.getElementById('aiph-cookie-save')?.addEventListener('click', () => {
     saveConsent({
-      analytics: !!analyticsInput.checked,
-      external: !!externalInput.checked
+      analytics: analyticsInput.checked,
+      external: externalInput.checked
     });
   });
-  document.getElementById('cookieBackToBanner')?.addEventListener('click', () => showOverlay('banner'));
+  document.getElementById('aiph-cookie-reject-all')?.addEventListener('click', () => {
+    saveConsent({ analytics: false, external: false });
+  });
+  document.getElementById('aiph-cookie-accept-all')?.addEventListener('click', () => {
+    saveConsent({ analytics: true, external: true });
+  });
+  document.getElementById('aiph-cookie-back')?.addEventListener('click', showBanner);
 
-  publishConsent();
-  if (currentConsent) {
-    updateClarity(currentConsent.categories.analytics);
-    hideOverlay();
+  // Le lien de gestion reste uniquement dans le pied de page, jamais en bouton flottant.
+  document.getElementById('footerCookieSettings')?.addEventListener('click', showSettings);
+
+  publish();
+  if (consent) {
+    updateClarity(consent.categories.analytics);
+    hideBar();
   } else {
-    clearFirstPartyClarityCookies();
-    showOverlay('banner');
+    clearClarityCookies();
+    showBanner();
   }
 })();
