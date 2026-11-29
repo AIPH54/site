@@ -357,8 +357,14 @@ function resetForm() {
       analyticsInput.checked = !!(currentConsent && currentConsent.categories.analytics);
       externalInput.checked = !!(currentConsent && currentConsent.categories.external);
     }
-    const heading = view === 'settings' ? document.getElementById('cookieSettingsTitle') : document.getElementById('cookieBannerTitle');
-    if (heading) heading.setAttribute('tabindex', '-1'), heading.focus();
+    const headingId = view === 'settings' ? 'cookieSettingsTitle' : 'cookieBannerTitle';
+    const heading = document.getElementById(headingId);
+    const dialog = overlay.querySelector('[role="dialog"]');
+    if (dialog) dialog.setAttribute('aria-labelledby', headingId);
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus();
+    }
   }
 
   function hideOverlay() {
@@ -386,11 +392,23 @@ function resetForm() {
     document.head.appendChild(script);
   }
 
+  function clearFirstPartyClarityCookies() {
+    const domains = [window.location.hostname, '.' + window.location.hostname];
+    if (window.location.hostname.endsWith('aiph54.fr')) domains.push('aiph54.fr', '.aiph54.fr');
+    ['_clck', '_clsk'].forEach(name => {
+      document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
+      domains.forEach(domain => {
+        document.cookie = name + '=; Max-Age=0; path=/; domain=' + domain + '; SameSite=Lax';
+      });
+    });
+  }
+
   function updateClarity(allowed) {
     if (allowed) {
       loadClarity();
       return;
     }
+    clearFirstPartyClarityCookies();
     if (window.aiphClarityLoaded && typeof window.clarity === 'function') {
       window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
       window.clarity('consent', false);
@@ -447,6 +465,7 @@ function resetForm() {
     updateClarity(currentConsent.categories.analytics);
     hideOverlay();
   } else {
+    clearFirstPartyClarityCookies();
     showOverlay('banner');
   }
 })();
