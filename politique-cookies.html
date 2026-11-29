@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261129-cookiebar3">
+<link rel="stylesheet" href="style.css?v=20261129-map1">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -50,8 +50,9 @@
   <h3>2. Mesure d’audience — Google Tag Manager et Microsoft Clarity</h3>
   <p>Cette catégorie est désactivée par défaut. Après votre accord, le site charge le conteneur Google Tag Manager <code>GTM-TPKRNZ76</code>. Celui-ci sert à déclencher les balises configurées par l’AIPH. Google Tag Manager ne permet pas, à lui seul, de connaître à l’avance tous les cookies qui seront éventuellement déposés : cela dépend des balises réellement présentes dans le conteneur. L’AIPH doit tenir leur inventaire à jour et paramétrer leurs contrôles de consentement. Le site initialise le mode de consentement Google avec les stockages publicitaires et de mesure refusés par défaut ; après accord, seul <code>analytics_storage</code> passe à « granted », les autorisations publicitaires restant refusées. Consultez la <a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank" rel="noopener noreferrer">documentation Google sur le mode de consentement</a>.</p>
   <p>Microsoft Clarity est également chargé après accord et peut utiliser des traceurs tels que <code>_clck</code> et <code>_clsk</code>, ainsi que des traceurs associés au domaine Microsoft. La liste et les détails sont disponibles dans la <a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies" target="_blank" rel="noopener noreferrer">documentation Microsoft Clarity</a>.</p>
-  <h3>3. Contenus externes intégrés — Canva</h3>
-  <p>La vidéo de présentation peut être intégrée dans le site uniquement si vous autorisez cette catégorie et cliquez ensuite sur le bouton de lecture. Si vous refusez cette catégorie, le bouton ouvre la vidéo sur le site de Canva dans un nouvel onglet. Canva applique alors sa propre politique de confidentialité.</p>
+  <h3>3. Contenus externes intégrés — Canva et Google Maps</h3>
+  <p>La vidéo de présentation peut être intégrée dans le site uniquement si vous autorisez cette catégorie et cliquez ensuite sur le bouton de lecture. Si vous refusez cette catégorie, le bouton ouvre la vidéo sur le site de Canva dans un nouvel onglet.</p>
+  <p>La carte Google Maps de la page Contact est chargée uniquement si vous autorisez cette catégorie. Sans cet accord, un message vous permet d’ouvrir les préférences de confidentialité ou de consulter directement l’itinéraire sur Google Maps. Lorsque la carte est affichée, le service Google Maps est sollicité et sa politique de confidentialité s’applique.</p>
   <p>Aucun cookie publicitaire n’est activé par le gestionnaire de consentement du site. Le signal de stockage publicitaire de Clarity reste refusé.</p>
 </div>
 <div class="legal-section">
@@ -334,7 +335,7 @@
     <div id="aiph-cookie-banner">
       <span class="aiph-cookie-kicker">CONFIDENTIALITÉ · AIPH</span>
       <h2>Vos choix de cookies</h2>
-      <p>Les cookies nécessaires sont toujours actifs. Avec votre accord, Google Tag Manager et Microsoft Clarity activent les outils de mesure d’audience ; Canva peut afficher sa vidéo de présentation.</p>
+      <p>Les cookies nécessaires sont toujours actifs. Avec votre accord, Google Tag Manager et Microsoft Clarity activent les outils de mesure d’audience ; les contenus externes Canva et Google Maps peuvent être affichés.</p>
       <div class="aiph-cookie-actions">
         <button type="button" id="aiph-cookie-decline">Continuer sans accepter</button>
         <button type="button" id="aiph-cookie-accept">Accepter</button>
@@ -360,7 +361,7 @@
           <input type="checkbox" id="aiph-cookie-analytics">
         </label>
         <label class="aiph-cookie-option">
-          <span><strong>Contenus externes — Canva</strong><small>Autorise l’intégration de la vidéo sur le site.</small></span>
+          <span><strong>Contenus externes — Canva et Google Maps</strong><small>Autorise l’intégration de la vidéo Canva et le chargement de la carte Google Maps sur la page Contact.</small></span>
           <input type="checkbox" id="aiph-cookie-external">
         </label>
       </div>
@@ -378,6 +379,6 @@
   </div>
 </aside>
 
-<script src="main.js?v=20261129-gtm1" defer></script>
+<script src="main.js?v=20261129-map1" defer></script>
 </body>
 </html>
