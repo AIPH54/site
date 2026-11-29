@@ -12,7 +12,7 @@
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261129-cookiebar3">
+<link rel="stylesheet" href="style.css?v=20261129-map1">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -102,11 +102,14 @@
             </div>
           </div>
 
-          <div class="contact-map-placeholder">
-            <p><strong>AIPH — Association Intermédiaire du Pays Haut</strong></p>
-            <p>Rue de Maulage, 54920 Villers-la-Montagne</p>
-            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue%20de%20Maulage%2C%2054920%20Villers-la-Montagne" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire dans Google Maps →</a>
+          <div class="contact-map-placeholder" id="aiph-google-map" aria-live="polite">
+            <div class="contact-map-consent">
+              <strong>Carte Google Maps</strong>
+              <p>Pour afficher la carte interactive, autorisez les contenus externes dans vos préférences cookies.</p>
+              <button type="button" class="btn btn-primary" id="aiph-map-settings">Gérer mes préférences</button>
+            </div>
           </div>
+          <p class="contact-map-directions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue%20de%20Maulage%2C%2054920%20Villers-la-Montagne" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire dans Google Maps →</a></p>
         </div>
 
         <!-- Formulaire -->
@@ -456,7 +459,7 @@
     <div id="aiph-cookie-banner">
       <span class="aiph-cookie-kicker">CONFIDENTIALITÉ · AIPH</span>
       <h2>Vos choix de cookies</h2>
-      <p>Les cookies nécessaires sont toujours actifs. Avec votre accord, Google Tag Manager et Microsoft Clarity activent les outils de mesure d’audience ; Canva peut afficher sa vidéo de présentation.</p>
+      <p>Les cookies nécessaires sont toujours actifs. Avec votre accord, Google Tag Manager et Microsoft Clarity activent les outils de mesure d’audience ; les contenus externes Canva et Google Maps peuvent être affichés.</p>
       <div class="aiph-cookie-actions">
         <button type="button" id="aiph-cookie-decline">Continuer sans accepter</button>
         <button type="button" id="aiph-cookie-accept">Accepter</button>
@@ -482,7 +485,7 @@
           <input type="checkbox" id="aiph-cookie-analytics">
         </label>
         <label class="aiph-cookie-option">
-          <span><strong>Contenus externes — Canva</strong><small>Autorise l’intégration de la vidéo sur le site.</small></span>
+          <span><strong>Contenus externes — Canva et Google Maps</strong><small>Autorise l’intégration de la vidéo Canva et le chargement de la carte Google Maps sur la page Contact.</small></span>
           <input type="checkbox" id="aiph-cookie-external">
         </label>
       </div>
@@ -500,6 +503,6 @@
   </div>
 </aside>
 
-<script src="main.js?v=20261129-gtm1" defer></script>
+<script src="main.js?v=20261129-map1" defer></script>
 </body>
 </html>
