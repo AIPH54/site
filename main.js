@@ -71,6 +71,12 @@ document.querySelectorAll('.emploi-video-launch').forEach(button => {
     const source = frame && frame.dataset.videoSrc;
     if (!frame || !source) return;
 
+    // Sans accord pour les contenus intégrés, le visiteur est redirigé vers Canva.
+    if (!(window.aiphCookiePreferences && window.aiphCookiePreferences.categories && window.aiphCookiePreferences.categories.external)) {
+      window.open(source, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     const iframe = document.createElement('iframe');
     iframe.src = source;
     iframe.title = "Présentation vidéo de l'AIPH";
@@ -421,6 +427,7 @@ function resetForm() {
   });
   document.getElementById('cookieManage')?.addEventListener('click', () => showOverlay('settings'));
   document.getElementById('cookieFab')?.addEventListener('click', () => showOverlay('settings'));
+  document.getElementById('footerCookieSettings')?.addEventListener('click', () => showOverlay('settings'));
   document.getElementById('cookieAcceptAllSettings')?.addEventListener('click', () => {
     saveConsent({ analytics: true, external: true });
   });
