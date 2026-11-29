@@ -380,39 +380,44 @@ window.gtag('js', new Date());
     bar.hidden = true;
   }
 
-  function renderGoogleMap(allowed) {
-    if (!googleMapContainer) return;
+  function renderGoogleMap() {
+    if (!googleMapContainer || googleMapContainer.querySelector('iframe')) return;
 
-    if (!allowed) {
-      const fallback = document.createElement('div');
-      fallback.className = 'contact-map-consent';
+    const fallback = document.createElement('div');
+    fallback.className = 'contact-map-consent';
 
-      const heading = document.createElement('strong');
-      heading.textContent = 'Carte Google Maps';
-      const message = document.createElement('p');
-      message.textContent = 'Pour afficher la carte interactive, autorisez les contenus externes dans vos préférences cookies.';
-      const settingsButton = document.createElement('button');
-      settingsButton.type = 'button';
-      settingsButton.className = 'btn btn-primary';
-      settingsButton.textContent = 'Gérer mes préférences';
-      settingsButton.addEventListener('click', showSettings);
+    const heading = document.createElement('strong');
+    heading.textContent = 'Carte Google Maps';
 
-      fallback.append(heading, message, settingsButton);
-      googleMapContainer.replaceChildren(fallback);
-      return;
-    }
+    const message = document.createElement('p');
+    message.textContent = "La carte est fournie par Google. En l’affichant, votre navigateur contacte Google, qui reçoit notamment votre adresse IP et des informations techniques sur votre navigateur et votre appareil. Google peut également utiliser des cookies et autres traceurs.";
 
-    const iframe = document.createElement('iframe');
-    iframe.className = 'contact-map-iframe';
-    iframe.src = GOOGLE_MAPS_EMBED_URL;
-    iframe.title = 'Localisation de l’AIPH sur Google Maps';
-    iframe.width = '600';
-    iframe.height = '450';
-    iframe.style.border = '0';
-    iframe.allowFullscreen = true;
-    iframe.loading = 'lazy';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    googleMapContainer.replaceChildren(iframe);
+    const privacyLink = document.createElement('a');
+    privacyLink.href = 'https://policies.google.com/privacy?hl=fr';
+    privacyLink.target = '_blank';
+    privacyLink.rel = 'noopener noreferrer';
+    privacyLink.textContent = 'Consulter la politique de confidentialité de Google';
+
+    const loadButton = document.createElement('button');
+    loadButton.type = 'button';
+    loadButton.className = 'btn btn-primary';
+    loadButton.textContent = 'Afficher la carte Google Maps';
+    loadButton.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.className = 'contact-map-iframe';
+      iframe.src = GOOGLE_MAPS_EMBED_URL;
+      iframe.title = 'Localisation de l’AIPH sur Google Maps';
+      iframe.width = '600';
+      iframe.height = '450';
+      iframe.style.border = '0';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      googleMapContainer.replaceChildren(iframe);
+    });
+
+    fallback.append(heading, message, privacyLink, loadButton);
+    googleMapContainer.replaceChildren(fallback);
   }
 
   function loadGoogleTagManager() {
@@ -510,7 +515,6 @@ window.gtag('js', new Date());
     }
     publish();
     updateAnalyticsTools(consent.categories.analytics);
-    renderGoogleMap(consent.categories.external);
     hideBar();
   }
 
@@ -539,14 +543,13 @@ window.gtag('js', new Date());
   document.getElementById('footerCookieSettings')?.addEventListener('click', showSettings);
 
   publish();
+  renderGoogleMap();
   if (consent) {
     updateAnalyticsTools(consent.categories.analytics);
-    renderGoogleMap(consent.categories.external);
     hideBar();
   } else {
     clearClarityCookies();
     updateGoogleConsent(false);
-    renderGoogleMap(false);
     showBanner();
   }
 })();
