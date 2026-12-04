@@ -285,6 +285,12 @@ async function submitForm() {
     const data = await response.json();
 
     if (response.ok && data.success) {
+      // Mesure du prospect uniquement si le visiteur a accepté la mesure d'audience.
+      // Aucun champ du formulaire ni aucune donnée personnelle n'est envoyé à Google.
+      if (window.aiphCookiePreferences?.categories?.analytics === true) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'generate_lead' });
+      }
       document.getElementById('formContent').style.display = 'none';
       document.getElementById('formSuccess').style.display = 'block';
     } else {
