@@ -327,7 +327,6 @@ window.gtag('consent', 'default', {
   ad_personalization: 'denied',
   analytics_storage: 'denied'
 });
-window.gtag('js', new Date());
 
 // ── CONSENTEMENT COOKIES AIPH : BANDEAU FIXE DISCRET ────
 (function initAiphCookieBar() {
@@ -456,52 +455,6 @@ window.gtag('js', new Date());
     if (allowed) loadGoogleTagManager();
   }
 
-  function loadClarity() {
-    if (window.aiphClarityLoaded) {
-      if (typeof window.clarity === 'function') {
-        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
-      }
-      return;
-    }
-    window.aiphClarityLoaded = true;
-    window.clarity = window.clarity || function() {
-      (window.clarity.q = window.clarity.q || []).push(arguments);
-    };
-    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.clarity.ms/tag/zkvh2whr0j';
-    script.dataset.aiphConsent = 'analytics';
-    document.head.appendChild(script);
-  }
-
-  function clearClarityCookies() {
-    const domains = [location.hostname, '.' + location.hostname];
-    if (location.hostname.endsWith('aiph54.fr')) domains.push('aiph54.fr', '.aiph54.fr');
-    ['_clck', '_clsk'].forEach(name => {
-      document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
-      domains.forEach(domain => {
-        document.cookie = name + '=; Max-Age=0; path=/; domain=' + domain + '; SameSite=Lax';
-      });
-    });
-  }
-
-  function updateClarity(allowed) {
-    if (allowed) {
-      loadClarity();
-      return;
-    }
-    clearClarityCookies();
-    if (window.aiphClarityLoaded && typeof window.clarity === 'function') {
-      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-    }
-  }
-
-  function updateAnalyticsTools(allowed) {
-    updateGoogleConsent(allowed);
-    updateClarity(allowed);
-  }
-
   function saveConsent(choices) {
     const now = Date.now();
     consent = {
@@ -520,7 +473,7 @@ window.gtag('js', new Date());
       // Le choix reste appliqué pour la page actuelle si le stockage local est indisponible.
     }
     publish();
-    updateAnalyticsTools(consent.categories.analytics);
+    updateGoogleConsent(consent.categories.analytics);
     hideBar();
   }
 
@@ -551,10 +504,9 @@ window.gtag('js', new Date());
   publish();
   renderGoogleMap();
   if (consent) {
-    updateAnalyticsTools(consent.categories.analytics);
+    updateGoogleConsent(consent.categories.analytics);
     hideBar();
   } else {
-    clearClarityCookies();
     updateGoogleConsent(false);
     showBanner();
   }
