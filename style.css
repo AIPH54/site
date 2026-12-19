@@ -1966,3 +1966,33 @@ body.holiday-notice-dismissed .progress-bar {
 .emploi-offers-card {
   margin-top: 1rem;
 }
+
+
+/* ── INFORMATION DE CONGÉS SUR LE FORMULAIRE DE CONTACT ── */
+.contact-holiday-info {
+  margin: -0.75rem 0 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(45,90,39,0.16);
+  border-radius: 12px;
+  background: var(--forest-pale);
+  color: var(--ink-light);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.contact-holiday-info > strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.contact-holiday-info p { margin: 0; }
+.contact-holiday-info p strong { color: var(--forest); font-weight: 600; }
+
+@media (max-width: 680px) {
+  .contact-holiday-info {
+    padding: 0.9rem;
+    font-size: 0.8rem;
+  }
+}
