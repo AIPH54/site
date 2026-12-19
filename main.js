@@ -511,3 +511,33 @@ window.gtag('consent', 'default', {
     showBanner();
   }
 })();
+
+
+// ── BANDEAU D'INFORMATION : FERMETURE POUR CONGÉS ───────
+(function initHolidayNotice() {
+  const notice = document.getElementById('aiph-holiday-notice');
+  if (!notice) return;
+
+  const STORAGE_KEY = 'aiph-holiday-notice-dismissed-v1';
+  const dismissButton = notice.querySelector('[data-dismiss-holiday-notice]');
+
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === '1') {
+      notice.hidden = true;
+      document.body.classList.add('holiday-notice-dismissed');
+      return;
+    }
+  } catch (error) {
+    // Le bandeau reste fonctionnel même si le stockage local est indisponible.
+  }
+
+  dismissButton?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, '1');
+    } catch (error) {
+      // La fermeture reste appliquée pour la page actuelle.
+    }
+    notice.hidden = true;
+    document.body.classList.add('holiday-notice-dismissed');
+  });
+})();
