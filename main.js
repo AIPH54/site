@@ -11,6 +11,9 @@ function updateScrollUI() {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = (total > 0 ? (scrollY / total) * 100 : 0) + '%';
     }
+    const notice = document.getElementById('aiph-holiday-notice');
+    if (notice) notice.classList.toggle('is-scrolled', scrollY > 12);
+
     if (nav) {
       nav.classList.toggle('is-scrolled', scrollY > 12);
       if (!document.body.classList.contains('aiph-page')) {
