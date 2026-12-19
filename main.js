@@ -521,7 +521,7 @@ window.gtag('consent', 'default', {
   const notice = document.getElementById('aiph-holiday-notice');
   if (!notice) return;
 
-  const STORAGE_KEY = 'aiph-holiday-notice-dismissed-v1';
+  const STORAGE_KEY = 'aiph-holiday-notice-dismissed-v2';
   const dismissButton = notice.querySelector('[data-dismiss-holiday-notice]');
 
   try {
