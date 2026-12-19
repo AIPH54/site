@@ -1824,3 +1824,101 @@ body.cookie-modal-open { overflow: auto !important; }
   #aiph-cookie-bar .aiph-cookie-links { gap: 5px 9px !important; }
   #aiph-cookie-bar .aiph-cookie-links a { font-size: 9px !important; }
 }
+
+
+/* ── BANDEAU D'INFORMATION : FERMETURE POUR CONGÉS ── */
+:root { --holiday-notice-h: 52px; }
+
+.holiday-notice {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  z-index: 99;
+  min-height: var(--holiday-notice-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0.55rem 2rem;
+  background: var(--cream);
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 12px rgba(26,36,28,0.045);
+}
+
+.holiday-notice[hidden] { display: none; }
+
+.holiday-notice-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.holiday-notice-copy strong {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.holiday-notice-copy span { color: var(--ink-light); }
+
+.holiday-notice-dismiss {
+  flex: 0 0 auto;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  padding: 0.48rem 1rem;
+  background: var(--forest);
+  color: var(--cream);
+  font: 600 0.78rem 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.holiday-notice-dismiss:hover {
+  background: var(--forest-mid);
+  border-color: var(--forest-mid);
+}
+
+.holiday-notice-dismiss:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Le bandeau est placé sous la navigation fixe et réserve son espace au contenu. */
+.page-wrap { padding-top: calc(var(--nav-h) + var(--holiday-notice-h)); }
+.progress-bar { top: calc(var(--nav-h) + var(--holiday-notice-h)); }
+.mobile-menu { top: calc(var(--nav-h) + var(--holiday-notice-h)); }
+
+body.holiday-notice-dismissed .page-wrap { padding-top: var(--nav-h); }
+body.holiday-notice-dismissed .progress-bar { top: var(--nav-h); }
+body.holiday-notice-dismissed .mobile-menu { top: var(--nav-h); }
+
+@media (max-width: 680px) {
+  :root { --holiday-notice-h: 76px; }
+
+  .holiday-notice {
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 1rem;
+  }
+
+  .holiday-notice-copy {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.78rem;
+  }
+
+  .holiday-notice-dismiss {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.74rem;
+  }
+}
+
