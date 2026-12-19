@@ -1922,3 +1922,47 @@ body.holiday-notice-dismissed .mobile-menu { top: var(--nav-h); }
   }
 }
 
+
+
+/* ── AJUSTEMENTS : PROGRESSION, BANDEAU ET ESPACEMENT ── */
+/* La progression reste collée sous la navigation, jamais sous le bandeau. */
+.progress-bar {
+  display: block !important;
+  visibility: visible !important;
+  top: var(--nav-h) !important;
+  height: 3px;
+  z-index: 102;
+  box-shadow: 0 1px 6px rgba(45,90,39,0.28);
+  transition: width 0.1s linear, box-shadow 0.35s ease;
+}
+
+body.holiday-notice-dismissed .progress-bar {
+  top: var(--nav-h) !important;
+}
+
+/* Même finition vitrée et même évolution au défilement que la navigation. */
+.holiday-notice {
+  background: rgba(250,248,244,0.84);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 4px 16px rgba(26,36,28,0.05);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.holiday-notice.is-scrolled {
+  background: rgba(250,248,244,0.90);
+  box-shadow: 0 7px 22px rgba(20,35,24,0.085);
+}
+
+@media (max-width: 900px) {
+  .progress-bar {
+    display: block !important;
+    visibility: visible !important;
+    top: var(--nav-h) !important;
+  }
+}
+
+/* Espace régulier entre les deux cartes d'informations de la page Emploi. */
+.emploi-offers-card {
+  margin-top: 1rem;
+}
