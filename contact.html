@@ -12,7 +12,7 @@
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261219-scrollfix">
+<link rel="stylesheet" href="style.css?v=20261219-holiday-dates">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -40,7 +40,7 @@
 <aside id="aiph-holiday-notice" class="holiday-notice" role="status" aria-label="Information de fermeture">
   <div class="holiday-notice-copy">
     <strong>Fermeture pour congés</strong>
-    <span>Notre association sera fermée pour congés. Merci de votre compréhension.</span>
+    <span>L’AIPH sera fermée du <strong>21/12/2026 au 04/01/2027 inclus</strong>. Merci de votre compréhension.</span>
   </div>
   <button type="button" class="holiday-notice-dismiss" data-dismiss-holiday-notice>J’ai compris</button>
 </aside>
@@ -125,6 +125,11 @@
           <h3>Envoyer un message</h3>
           <p class="form-sub">Pour un devis ou pour candidater, remplissez le formulaire ci-dessous.</p>
 
+          <aside class="contact-holiday-info" role="note" aria-label="Information sur les délais de réponse">
+            <strong>Information – Délais de réponse</strong>
+            <p>L’AIPH ne répondra pas aux messages reçus du <strong>21/12/2026 au 04/01/2027 inclus</strong>. Les demandes seront traitées à partir du <strong>05/01/2027</strong>. Merci de votre compréhension.</p>
+          </aside>
+
           <div id="formContent" data-clarity-mask="true">
             <div class="form-row">
               <div class="form-group">
@@ -167,7 +172,7 @@
           <div class="form-success" id="formSuccess">
             <div class="form-success-icon"><i class="fas fa-check" style="font-size:10rem"></i></div>
             <h4>Message envoyé !</h4>
-            <p>Merci pour votre message. Notre équipe vous répondra dans les 24–48 heures ouvrées.</p>
+            <p>Merci pour votre message. En raison des congés, les demandes reçues du 21/12/2026 au 04/01/2027 inclus seront traitées à partir du 05/01/2027.</p>
             <button class="btn btn-outline" style="margin-top:1.25rem" onclick="resetForm()">Envoyer un autre message</button>
           </div>
         </div>
@@ -184,7 +189,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
         <div style="background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.75rem">
           <h3 style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.6rem">Comment obtenir un devis ?</h3>
-          <p style="font-size:0.875rem;color:var(--warm-gray);line-height:1.65">Remplissez le formulaire ci-dessus ou appelez-nous directement. Nous vous répondons sous 24–48h ouvrées.</p>
+          <p style="font-size:0.875rem;color:var(--warm-gray);line-height:1.65">Remplissez le formulaire ci-dessus ou appelez-nous directement. En période habituelle, nous vous répondons sous 24–48h ouvrées.</p>
         </div>
         <div style="background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.75rem">
           <h3 style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.6rem">Comment postuler à  ?</h3>
@@ -315,6 +320,6 @@
   </div>
 </aside>
 
-<script src="main.js?v=20261219-scrollfix" defer></script>
+<script src="main.js?v=20261219-holiday-dates" defer></script>
 </body>
 </html>
