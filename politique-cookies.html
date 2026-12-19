@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;family=DM+Mono:wght@400&amp;display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=20261213-cookies-css">
+<link rel="stylesheet" href="style.css?v=20261219-holiday">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -25,6 +25,14 @@
   </ul>
   <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+
+<aside id="aiph-holiday-notice" class="holiday-notice" role="status" aria-label="Information de fermeture">
+  <div class="holiday-notice-copy">
+    <strong>Fermeture pour congés</strong>
+    <span>Notre association sera fermée pour congés. Merci de votre compréhension.</span>
+  </div>
+  <button type="button" class="holiday-notice-dismiss" data-dismiss-holiday-notice>J’ai compris</button>
+</aside>
 <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Navigation mobile" aria-hidden="true">
   <a href="index.html" onclick="closeMobile()">Accueil</a><a href="aiph.html" onclick="closeMobile()">AIPH</a>
   <a href="prestations.html" onclick="closeMobile()">Prestations</a><a href="emploi.html" onclick="closeMobile()">Emploi</a>
@@ -181,6 +189,6 @@
   </div>
 </aside>
 
-<script src="main.js?v=20261204-gtm1" defer></script>
+<script src="main.js?v=20261219-holiday" defer></script>
 </body>
 </html>
